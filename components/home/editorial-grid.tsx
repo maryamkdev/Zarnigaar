@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 import { PlaceholderImage } from "@/components/shared/placeholder-image";
 import { Reveal } from "@/components/shared/reveal";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import type { Deal } from "@/types/catalog";
 import type { HomepageVisibility } from "@/lib/homepage-sections";
 
@@ -77,7 +78,7 @@ export function EditorialGrid({ deals, visibility }: { deals: Deal[]; visibility
                     <h3 className="font-heading text-2xl text-cream sm:text-3xl">{deal.title}</h3>
                     <p className="mt-2 max-w-sm text-sm text-cream/80">{deal.description}</p>
                   </div>
-                  <Button nativeButton={false} variant="secondary" size="lg" className="rounded-none px-7" render={<Link href={deal.ctaHref}>{deal.ctaLabel}</Link>} />
+                  <Link href={deal.ctaHref} className={cn(buttonVariants({ variant: "secondary", size: "lg", className: "rounded-none px-7" }))}>{deal.ctaLabel}</Link>
                 </div>
               </div>
             </Reveal>
