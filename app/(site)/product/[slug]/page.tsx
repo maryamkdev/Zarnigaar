@@ -55,7 +55,7 @@ export default async function ProductDetailPage({
       {related.length > 0 && (
         <div className="mt-20">
           <h2 className="mb-8 font-heading text-2xl">You May Also Like</h2>
-          <ProductGrid products={related} />
+          <ProductGrid products={related} prioritizeImages={false} />
         </div>
       )}
     </div>

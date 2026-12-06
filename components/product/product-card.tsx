@@ -10,7 +10,7 @@ import { ProductRating } from "@/components/product/star-rating";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types/catalog";
 
-export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" }: { product: Product; sizes?: string }) {
+export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", prioritizeImage = false }: { product: Product; sizes?: string; prioritizeImage?: boolean }) {
   const [hovered, setHovered] = useState(false);
   const [secondaryReady, setSecondaryReady] = useState(false);
   const primaryImage = product.images[0];
@@ -25,7 +25,7 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
       onPointerLeave={() => setHovered(false)}
     >
       <div className="relative aspect-[9/16] overflow-hidden bg-beige">
-        <Link href={`/product/${product.slug}`} className="block h-full w-full">
+        <Link href={`/product/${product.slug}`} prefetch={false} className="block h-full w-full">
           {primaryImage ? (
             <>
               <Image
@@ -33,6 +33,8 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
                 alt={primaryImage.alt || product.name}
                 fill
                 sizes={sizes}
+                loading={prioritizeImage ? "eager" : "lazy"}
+                fetchPriority={prioritizeImage ? "high" : "auto"}
                 className={`object-cover transition-opacity duration-500 ${showSecondary ? "opacity-0" : "opacity-100"}`}
               />
               {secondaryImage && (hovered || secondaryReady) && (
@@ -76,7 +78,7 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
         />
       </div>
 
-      <Link href={`/product/${product.slug}`} className="mt-3">
+      <Link href={`/product/${product.slug}`} prefetch={false} className="mt-3">
         <h3 className="font-heading text-[15px] leading-tight">{product.name}</h3>
         <div className="mt-1.5 flex items-center gap-2 text-sm">
           {onSale ? (
@@ -89,7 +91,7 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
           )}
         </div>
       </Link>
-      <Link href={`/product/${product.slug}#reviews`} className="mt-2 w-fit" aria-label={`Reviews for ${product.name}`}>
+      <Link href={`/product/${product.slug}#reviews`} prefetch={false} className="mt-2 w-fit" aria-label={`Reviews for ${product.name}`}>
         <ProductRating averageRating={product.averageRating} reviewCount={product.reviewCount} />
       </Link>
     </div>

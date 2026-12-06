@@ -7,11 +7,12 @@ import { ProductCard } from "@/components/product/product-card";
 import { Reveal } from "@/components/shared/reveal";
 import type { Product } from "@/types/catalog";
 
-export function ProductRow({ id, title, products, viewAllHref }: {
+export function ProductRow({ id, title, products, viewAllHref, prioritizeFirstImage = false }: {
   id: string;
   title: string;
   products: Product[];
   viewAllHref?: string;
+  prioritizeFirstImage?: boolean;
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ previous: false, next: false });
@@ -48,7 +49,7 @@ export function ProductRow({ id, title, products, viewAllHref }: {
         </div>
         <div className="flex items-center gap-5">
           {viewAllHref && products.length > 0 && (
-            <Link href={viewAllHref} className="text-xs font-medium underline underline-offset-4">View all {title.toLowerCase()}</Link>
+            <Link href={viewAllHref} prefetch={false} className="text-xs font-medium underline underline-offset-4">View all {title.toLowerCase()}</Link>
           )}
           {products.length > 0 && (
             <div className="flex gap-2">
@@ -74,7 +75,7 @@ export function ProductRow({ id, title, products, viewAllHref }: {
             className="grid auto-cols-[76%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory pb-5 sm:auto-cols-[44%] lg:auto-cols-[calc((100%_-_3.75rem)/4)] motion-reduce:scroll-auto [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-4">
             {products.map((product, index) => (
               <li key={product.id} className="min-w-0 snap-start">
-                <Reveal delay={Math.min(index * 0.04, 0.16)}><ProductCard product={product} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 44vw, 76vw" /></Reveal>
+                <Reveal delay={Math.min(index * 0.04, 0.16)}><ProductCard product={product} prioritizeImage={prioritizeFirstImage && index === 0} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 44vw, 76vw" /></Reveal>
               </li>
             ))}
           </ul>

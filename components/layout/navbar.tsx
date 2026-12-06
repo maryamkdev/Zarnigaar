@@ -56,6 +56,7 @@ export function Navbar() {
               <nav className="flex flex-col px-5 py-4">
                 {NAV_LINKS.map((link) => (
                   <Link
+                    prefetch={false}
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
@@ -64,16 +65,16 @@ export function Navbar() {
                     {link.label}
                   </Link>
                 ))}
-                <Link href="/account" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
+                <Link prefetch={false} href="/account" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
                   My Account
                 </Link>
-                <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
+                <Link prefetch={false} href="/wishlist" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
                   Wishlist
                 </Link>
-                <Link href="/faq" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
+                <Link prefetch={false} href="/faq" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
                   FAQ
                 </Link>
-                <Link href="/contact" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
+                <Link prefetch={false} href="/contact" onClick={() => setMobileOpen(false)} className="py-4 text-sm">
                   Contact
                 </Link>
               </nav>
@@ -83,6 +84,7 @@ export function Navbar() {
           <nav className="hidden items-center gap-7 lg:flex">
             {NAV_LINKS.map((link) => (
               <Link
+                prefetch={false}
                 key={link.href}
                 href={link.href}
                 className="text-[13px] font-medium tracking-wide text-foreground/80 transition-colors hover:text-foreground"
@@ -93,7 +95,7 @@ export function Navbar() {
           </nav>
         </div>
 
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Zarnigaar home">
+        <Link prefetch={false} href="/" className="flex shrink-0 items-center" aria-label="Zarnigaar home">
           <Image src="/logo.png" alt="Zarnigaar" width={56} height={56} priority className="h-12 w-12 object-contain lg:h-14 lg:w-14" />
         </Link>
 
@@ -121,11 +123,11 @@ export function Navbar() {
             </SheetContent>
           </Sheet>
 
-          <Link href="/account" aria-label="Account" className="hidden p-1 sm:block">
+          <Link prefetch={false} href="/account" aria-label="Account" className="hidden p-1 sm:block">
             <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
           </Link>
 
-          <Link href="/wishlist" aria-label="Wishlist" className="relative p-1">
+          <Link prefetch={false} href="/wishlist" aria-label="Wishlist" className="relative p-1">
             <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
             {wishlistCount > 0 && (
               <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] text-cream">
