@@ -3,12 +3,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "cn";
+import { badgeVariants } from "@/components/ui/badge-variants";
 import { PlaceholderImage } from "@/components/shared/placeholder-image";
 import { WishlistButton } from "@/components/product/wishlist-button";
 import { ProductRating } from "@/components/product/star-rating";
 import { formatPrice } from "@/lib/format";
 import type { ProductCardData } from "@/lib/product-card-data";
+
+const newBadgeClass = cn(badgeVariants(), "rounded-none bg-ink px-2.5 py-1 text-[10px] tracking-wider text-cream");
+const saleBadgeClass = cn(badgeVariants(), "rounded-none bg-accent-rose px-2.5 py-1 text-[10px] tracking-wider text-ink");
+const soldOutBadgeClass = cn(badgeVariants({ variant: "secondary" }), "rounded-none px-2.5 py-1 text-[10px] tracking-wider");
 
 export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", prioritizeImage = false, deferImages = false }: { product: ProductCardData; sizes?: string; prioritizeImage?: boolean; deferImages?: boolean }) {
   const imageFrame = useRef<HTMLDivElement>(null);
@@ -71,14 +76,14 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
         </Link>
 
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-          {product.isNew && <Badge className="rounded-none bg-ink px-2.5 py-1 text-[10px] tracking-wider text-cream">NEW</Badge>}
+          {product.isNew && <span data-slot="badge" data-variant="default" className={newBadgeClass}>NEW</span>}
           {onSale && (
-            <Badge className="rounded-none bg-accent-rose px-2.5 py-1 text-[10px] tracking-wider text-ink">SALE</Badge>
+            <span data-slot="badge" data-variant="default" className={saleBadgeClass}>SALE</span>
           )}
           {product.isSoldOut && (
-            <Badge variant="secondary" className="rounded-none px-2.5 py-1 text-[10px] tracking-wider">
+            <span data-slot="badge" data-variant="secondary" className={soldOutBadgeClass}>
               SOLD OUT
-            </Badge>
+            </span>
           )}
         </div>
 
