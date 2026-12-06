@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Zarnigaar",
   },
   description:
-    "Explore clothing, scarves, dupattas and accessories from Zarnigaar. Find the individual details for each article on its product page.",
+    "Explore clothing and scarves from Zarnigaar. Find the individual details for each article on its product page.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -17,7 +17,7 @@ export default function AboutPage() {
       <div className="container-page max-w-3xl py-16">
         <Reveal>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Discover clothing, scarves, dupattas and accessories from Zarnigaar.
+            Discover clothing and scarves from Zarnigaar.
             Browse the collection and find the individual details for each article on its product page.
           </p>
         </Reveal>

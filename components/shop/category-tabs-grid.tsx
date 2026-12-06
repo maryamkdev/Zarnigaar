@@ -9,8 +9,6 @@ const TABS: { value: ProductCategory | "all"; label: string }[] = [
   { value: "all", label: "All" },
   { value: "clothing", label: "Clothing" },
   { value: "scarves", label: "Scarves" },
-  { value: "dupattas", label: "Dupattas" },
-  { value: "accessories", label: "Accessories" },
 ];
 
 export function CategoryTabsGrid({ products }: { products: Product[] }) {

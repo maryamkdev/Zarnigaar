@@ -7,7 +7,7 @@ test('unavailable settings keep real content enabled and unused placeholder tile
   assert.equal(defaults.hero, true);
   assert.equal(defaults.scarves, true);
   assert.equal(defaults.our_articles, true);
-  for (const id of ['scarves_promotion', 'clothing_promotion', 'accessories_promotion']) assert.equal(defaults[id], false);
+  for (const id of ['scarves_promotion', 'clothing_promotion']) assert.equal(defaults[id], false);
 });
 
 test('saved choices override defaults without enabling unconfigured placeholders', () => {
@@ -15,7 +15,7 @@ test('saved choices override defaults without enabling unconfigured placeholders
   assert.equal(settings.hero, false);
   assert.equal(settings.clothing_promotion, true);
   assert.equal(settings.scarves_promotion, false);
-  assert.equal(settings.accessories_promotion, false);
+  assert.equal(isHomepageSectionId('accessories_promotion'), false);
 });
 
 test('unknown section identifiers and malformed visibility values cannot change defaults', () => {

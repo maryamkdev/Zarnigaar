@@ -4,7 +4,6 @@ export const HOMEPAGE_SECTIONS = {
   our_articles: { label: "Our Articles product row", description: "Published products from the Women category. Empty rows stay hidden.", defaultEnabled: true },
   scarves_promotion: { label: "Scarves promotion tile", description: "Optional placeholder graphic linking to Scarves. Hidden by default.", defaultEnabled: false },
   clothing_promotion: { label: "Ready to Wear promotion tile", description: "Optional placeholder graphic linking to Women. Hidden by default.", defaultEnabled: false },
-  accessories_promotion: { label: "Accessories promotion tile", description: "Optional placeholder graphic linking to Accessories. Hidden by default.", defaultEnabled: false },
   deals: { label: "Deal banners", description: "Active deals with uploaded images. Manage the content in Deals.", defaultEnabled: true },
 } as const;
 

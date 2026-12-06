@@ -48,7 +48,6 @@ export function EditorialGrid({ deals, visibility }: { deals: Deal[]; visibility
   const tiles = [
     { sectionId: "scarves_promotion", seed: "premium-scarves", title: "Premium Scarves", description: "Add a touch of sophistication to every look.", ctaLabel: "Shop Scarves", ctaHref: "/scarves" },
     { sectionId: "clothing_promotion", seed: "ready-to-wear", title: "Ready to Wear", description: "Comfort meets elegance in every piece.", ctaLabel: "Shop Now", ctaHref: "/women" },
-    { sectionId: "accessories_promotion", seed: "accessories", title: "Accessories", description: "The finishing touch to your style.", ctaLabel: "Shop Accessories", ctaHref: "/accessories" },
   ] as const;
   const visibleTiles = tiles.filter(tile => visibility[tile.sectionId]);
   const visibleDeals = visibility.deals ? deals.filter(deal => deal.imageUrl.trim().length > 0) : [];
@@ -57,7 +56,7 @@ export function EditorialGrid({ deals, visibility }: { deals: Deal[]; visibility
   return (
     <div className="container-page space-y-4 py-12 sm:py-16">
       {visibleTiles.length > 0 && (
-        <section aria-label="Featured categories" className={`grid gap-4 ${visibleTiles.length === 3 ? "lg:grid-cols-3" : visibleTiles.length === 2 ? "sm:grid-cols-2" : ""}`}>
+        <section aria-label="Featured categories" className={`grid gap-4 ${visibleTiles.length === 2 ? "sm:grid-cols-2" : ""}`}>
           {visibleTiles.map(({ sectionId, ...tile }, index) => (
             <Reveal key={sectionId} delay={index * 0.05} className="h-full">
               <PromoTile {...tile} className="min-h-[340px]" />
