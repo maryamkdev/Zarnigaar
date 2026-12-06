@@ -5,9 +5,9 @@ import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getOrderForConfirmation } from "@/data/orders";
-import { formatInstagramOrder, formatPrice } from "@/lib/format";
-import { PAYMENT_METHOD_LABELS } from "@/lib/instagram";
-import { InstagramOrderHandoff } from "@/components/shop/instagram-order-handoff";
+import { formatAdvancePaymentOrder, formatPrice } from "@/lib/format";
+import { PAYMENT_METHOD_LABELS } from "@/lib/social-ordering";
+import { AdvancePaymentHandoff } from "@/components/shop/advance-payment-handoff";
 
 export const metadata: Metadata = { title: "Order Received", robots: { index: false, follow: false } };
 
@@ -32,7 +32,7 @@ export default async function OrderConfirmationPage({
       </div>
 
       {order.payment_method === "online" && order.payment_status !== "paid" && order.status !== "cancelled" && (
-        <InstagramOrderHandoff message={formatInstagramOrder(order)} />
+        <AdvancePaymentHandoff message={formatAdvancePaymentOrder(order)} />
       )}
 
       <div className="mx-auto mt-10 max-w-2xl border border-border p-6 sm:p-8">

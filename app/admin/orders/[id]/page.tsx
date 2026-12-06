@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { OrderStatusSelect, PaymentStatusSelect } from "@/components/admin/order-status-select";
 import { getAdminOrderById } from "@/data/admin";
 import { formatPrice } from "@/lib/format";
-import { PAYMENT_METHOD_LABELS } from "@/lib/instagram";
+import { PAYMENT_METHOD_LABELS } from "@/lib/social-ordering";
 import type { OrderStatus, PaymentStatus } from "@/types/database";
 
 export default async function AdminOrderDetailPage({
@@ -91,7 +91,7 @@ export default async function AdminOrderDetailPage({
               {PAYMENT_METHOD_LABELS[order.payment_method]}
             </p>
             {order.payment_method === "online" && order.payment_status !== "paid" && (
-              <p className="mt-3 text-xs text-muted-foreground">Awaiting advance payment via Instagram. Verify the payment before marking this order as paid or arranging dispatch.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Awaiting advance payment via Instagram or Facebook. Verify the payment before marking this order as paid or arranging dispatch.</p>
             )}
           </div>
         </div>

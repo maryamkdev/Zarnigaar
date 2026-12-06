@@ -4,7 +4,7 @@ import { OrderStatusSelect } from "@/components/admin/order-status-select";
 import { OrderFilters } from "@/components/admin/order-filters";
 import { getAdminOrders } from "@/data/admin";
 import { formatPrice } from "@/lib/format";
-import { PAYMENT_METHOD_LABELS } from "@/lib/instagram";
+import { PAYMENT_METHOD_LABELS } from "@/lib/social-ordering";
 import type { OrderStatus } from "@/types/database";
 
 export default async function AdminOrdersPage({

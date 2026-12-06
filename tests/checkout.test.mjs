@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { checkoutSchema, placeOrderSchema } from '../lib/validation/checkout.ts';
 import { calculateDiscountAmount, calculateShipping } from '../lib/pricing.ts';
-import { formatInstagramOrder } from '../lib/format.ts';
+import { formatAdvancePaymentOrder } from '../lib/format.ts';
 import { signOrderReceipt, verifyOrderReceipt, RECEIPT_MAX_AGE } from '../lib/order-receipt.ts';
 import { advanceProvider } from '../lib/payments/advance.ts';
 import { codProvider } from '../lib/payments/cod.ts';
-import { INSTAGRAM_DM_URL, INSTAGRAM_PROFILE_URL } from '../lib/instagram.ts';
+import { INSTAGRAM_DM_URL, INSTAGRAM_PROFILE_URL, FACEBOOK_DM_URL, FACEBOOK_PROFILE_URL, ADVANCE_PAYMENT_CHANNELS } from '../lib/social-ordering.ts';
 
 const customer = { name: 'Test Customer', email: 'customer@example.com', phone: '03001234567', address: '123 Test Street', city: 'Lahore', province: 'Punjab', postalCode: '54000', paymentMethod: 'cod' };
 const product = { id: '11111111-1111-4111-8111-111111111111', name: 'Solid 01', price: 5000, sale_price: 4500, stock: 10, status: 'active' };
@@ -149,11 +149,14 @@ test('guest receipt reads use privileged access only after verifying the browser
   }
 });
 
-test('Instagram message includes complete delivery, item variants and final totals without claiming payment', () => {
-  const message = formatInstagramOrder({ order_number: orderNumber, customer_name: customer.name, customer_email: customer.email, customer_phone: customer.phone, address: customer.address, city: customer.city, province: customer.province, postal_code: customer.postalCode, subtotal: 9000, shipping: 0, discount_total: 500, discount_code: 'SAVE500', total: 8500, order_items: [{ name: 'Solid 01', size: 'M', color: 'Black', quantity: 2, line_total: 9000 }] });
+test('advance-payment message includes complete delivery, item variants and final totals without claiming payment', () => {
+  const message = formatAdvancePaymentOrder({ order_number: orderNumber, customer_name: customer.name, customer_email: customer.email, customer_phone: customer.phone, address: customer.address, city: customer.city, province: customer.province, postal_code: customer.postalCode, subtotal: 9000, shipping: 0, discount_total: 500, discount_code: 'SAVE500', total: 8500, order_items: [{ name: 'Solid 01', size: 'M', color: 'Black', quantity: 2, line_total: 9000 }] });
   for (const expected of [orderNumber, customer.name, customer.email, customer.phone, customer.address, customer.city, customer.province, customer.postalCode, 'Solid 01 (M / Black) x 2', 'Shipping: Free', 'SAVE500', '8,500', 'awaiting payment instructions']) assert.ok(message.includes(expected), expected);
   assert.equal(INSTAGRAM_DM_URL, 'https://ig.me/m/zarnigaarofficial');
   assert.equal(INSTAGRAM_PROFILE_URL, 'https://www.instagram.com/zarnigaarofficial/');
+  assert.equal(FACEBOOK_DM_URL, 'https://m.me/61596042146660');
+  assert.equal(FACEBOOK_PROFILE_URL, 'https://www.facebook.com/people/Zarnigaar/61596042146660/');
+  assert.deepEqual(ADVANCE_PAYMENT_CHANNELS.map(channel => channel.chatUrl), [INSTAGRAM_DM_URL, FACEBOOK_DM_URL]);
 });
 
 test('checkout accepts only the two configured methods', () => {

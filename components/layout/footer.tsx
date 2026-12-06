@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Mail } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "@/components/shared/social-icons";
 import { POLICY_LINKS, SUPPORT_HREF } from "@/lib/store-policies";
-import { INSTAGRAM_PROFILE_URL } from "@/lib/instagram";
+import { FACEBOOK_PROFILE_URL, INSTAGRAM_PROFILE_URL } from "@/lib/social-ordering";
 
 const FOOTER_LINKS = {
   Shop: [
@@ -44,7 +44,7 @@ export function Footer() {
               <InstagramIcon className="h-4 w-4" />
             </a>
             <a
-              href="#"
+              href={FACEBOOK_PROFILE_URL}
               aria-label="Facebook"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-foreground hover:text-foreground"
             >

@@ -32,7 +32,7 @@ type OrderMessageDetails = {
   order_items: { name: string; size: string | null; color: string | null; quantity: number; line_total: number }[];
 };
 
-export function formatInstagramOrder(order: OrderMessageDetails) {
+export function formatAdvancePaymentOrder(order: OrderMessageDetails) {
   return [
     `Hello Zarnigaar! I'd like to pay in advance for order ${order.order_number}.`,
     "",

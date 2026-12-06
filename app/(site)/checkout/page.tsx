@@ -30,7 +30,6 @@ import { placeOrder } from "@/actions/checkout";
 import { useCart, cartSubtotal } from "@/hooks/use-cart";
 import { calculateShipping } from "@/lib/pricing";
 import { formatPrice } from "@/lib/format";
-import { INSTAGRAM_USERNAME } from "@/lib/instagram";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -237,7 +236,7 @@ export default function CheckoutPage() {
                               Advance Payment
                             </span>
                             <p className="text-xs text-muted-foreground">
-                              Save your order, then send the ready-made order message to @{INSTAGRAM_USERNAME} on Instagram for payment instructions.
+                              Save your order, then choose Instagram or Facebook to send your ready-made order message for payment instructions.
                             </p>
                           </div>
                         </label>
@@ -290,7 +289,7 @@ export default function CheckoutPage() {
               </Button>
               {paymentMethod === "online" && (
                 <p className="mt-3 text-center text-xs text-muted-foreground">
-                  Next: copy your order, open Instagram, then paste and send. Your order will be saved in our system before you leave.
+                  Next: choose Instagram or Facebook, copy your order, then paste and send. Your order will be saved in our system before you leave.
                 </p>
               )}
               <p className="mt-3 text-center text-xs text-muted-foreground">

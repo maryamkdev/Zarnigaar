@@ -118,7 +118,7 @@ export async function placeOrder(
   const total = Math.max(subtotal - discountAmount, 0) + shipping;
 
   try {
-    // Both methods record an unpaid order; advance payment continues in Instagram.
+    // Both methods record an unpaid order; advance payment continues in social chat.
     await getPaymentProvider(customer.paymentMethod).init({
       orderId: "",
       orderNumber: "",

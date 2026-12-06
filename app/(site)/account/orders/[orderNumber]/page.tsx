@@ -5,9 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import { PageHeader } from "@/components/shop/page-header";
 import { Separator } from "@/components/ui/separator";
 import { getOrderByNumber } from "@/data/orders";
-import { formatInstagramOrder, formatPrice } from "@/lib/format";
-import { PAYMENT_METHOD_LABELS } from "@/lib/instagram";
-import { InstagramOrderHandoff } from "@/components/shop/instagram-order-handoff";
+import { formatAdvancePaymentOrder, formatPrice } from "@/lib/format";
+import { PAYMENT_METHOD_LABELS } from "@/lib/social-ordering";
+import { AdvancePaymentHandoff } from "@/components/shop/advance-payment-handoff";
 
 export const metadata: Metadata = { title: "Order Details" };
 
@@ -103,7 +103,7 @@ export default async function AccountOrderDetailPage({
           </div>
         </div>
         {order.payment_method === "online" && order.payment_status !== "paid" && order.status !== "cancelled" && (
-          <InstagramOrderHandoff message={formatInstagramOrder(order)} />
+          <AdvancePaymentHandoff message={formatAdvancePaymentOrder(order)} />
         )}
       </div>
     </>
