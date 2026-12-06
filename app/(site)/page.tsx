@@ -19,7 +19,7 @@ export default async function HomePage() {
       {visibility.scarves && scarves.length > 0 && <ProductRow id="scarves" title="Scarves" products={scarves} viewAllHref="/scarves" />}
       {visibility.our_articles && articles.length > 0 && (
         <div className="border-y border-border bg-beige/25">
-          <ProductRow id="our-articles" title="Our Articles" products={articles} viewAllHref="/women" />
+          <ProductRow id="solids" title="Solids" products={articles} viewAllHref="/women" />
         </div>
       )}
       <EditorialGrid deals={deals} visibility={visibility} />
