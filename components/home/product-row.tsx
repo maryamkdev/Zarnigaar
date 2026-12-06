@@ -15,6 +15,7 @@ export function ProductRow({ id, title, products, viewAllHref, prioritizeFirstIm
   prioritizeFirstImage?: boolean;
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
+  const [carouselUsed, setCarouselUsed] = useState(false);
   const [edges, setEdges] = useState({ previous: false, next: false });
 
   function updateEdges() {
@@ -36,6 +37,7 @@ export function ProductRow({ id, title, products, viewAllHref, prioritizeFirstIm
   function scroll(direction: -1 | 1) {
     const track = trackRef.current;
     if (!track) return;
+    setCarouselUsed(true);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.scrollBy({ left: direction * track.clientWidth * 0.9, behavior: reducedMotion ? "auto" : "smooth" });
   }
@@ -72,10 +74,11 @@ export function ProductRow({ id, title, products, viewAllHref, prioritizeFirstIm
       ) : (
         <>
           <ul ref={trackRef} id={`${id}-products`} tabIndex={0} aria-label={`${title} products`} onScroll={updateEdges}
+            onPointerDown={() => setCarouselUsed(true)} onFocus={() => setCarouselUsed(true)}
             className="grid auto-cols-[76%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory pb-5 sm:auto-cols-[44%] lg:auto-cols-[calc((100%_-_3.75rem)/4)] motion-reduce:scroll-auto [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-4">
             {products.map((product, index) => (
               <li key={product.id} className="min-w-0 snap-start">
-                <Reveal delay={Math.min(index * 0.04, 0.16)}><ProductCard product={product} prioritizeImage={prioritizeFirstImage && index === 0} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 44vw, 76vw" /></Reveal>
+                <Reveal delay={Math.min(index * 0.04, 0.16)}><ProductCard product={product} prioritizeImage={prioritizeFirstImage && index === 0} deferImages={!carouselUsed && (!prioritizeFirstImage || index > 1)} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 44vw, 76vw" /></Reveal>
               </li>
             ))}
           </ul>

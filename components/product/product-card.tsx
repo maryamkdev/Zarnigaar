@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { PlaceholderImage } from "@/components/shared/placeholder-image";
 import { WishlistButton } from "@/components/product/wishlist-button";
@@ -10,7 +10,9 @@ import { ProductRating } from "@/components/product/star-rating";
 import { formatPrice } from "@/lib/format";
 import type { ProductCardData } from "@/lib/product-card-data";
 
-export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", prioritizeImage = false }: { product: ProductCardData; sizes?: string; prioritizeImage?: boolean }) {
+export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", prioritizeImage = false, deferImages = false }: { product: ProductCardData; sizes?: string; prioritizeImage?: boolean; deferImages?: boolean }) {
+  const imageFrame = useRef<HTMLDivElement>(null);
+  const [imagesEnabled, setImagesEnabled] = useState(!deferImages);
   const [hovered, setHovered] = useState(false);
   const [secondaryReady, setSecondaryReady] = useState(false);
   const primaryImage = product.images[0];
@@ -18,17 +20,31 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
   const showSecondary = hovered && secondaryReady;
   const onSale = product.salePrice !== null && product.salePrice < product.price;
 
+  useEffect(() => {
+    const frame = imageFrame.current;
+    if (!deferImages || imagesEnabled || !frame) return;
+    // Native lazy loading can fetch an entire horizontal row. Observe the
+    // clipped card instead, so off-screen photos do not compete with the LCP.
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      setImagesEnabled(true);
+      observer.disconnect();
+    }, { rootMargin: "200px" });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [deferImages, imagesEnabled]);
+
   return (
     <div
       className="group flex flex-col"
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={() => setHovered(false)}
     >
-      <div className="relative aspect-[9/16] overflow-hidden bg-beige">
-        <Link href={`/product/${product.slug}`} prefetch={false} className="block h-full w-full">
+      <div ref={imageFrame} className="relative aspect-[9/16] overflow-hidden bg-beige">
+        <Link href={`/product/${product.slug}`} prefetch={false} aria-label={product.name} className="block h-full w-full">
           {primaryImage ? (
             <>
-              <Image
+              {(!deferImages || imagesEnabled) && <Image
                 src={primaryImage.url}
                 alt={primaryImage.alt || product.name}
                 fill
@@ -36,8 +52,9 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
                 loading={prioritizeImage ? "eager" : "lazy"}
                 fetchPriority={prioritizeImage ? "high" : "auto"}
                 className={`object-cover transition-opacity duration-500 ${showSecondary ? "opacity-0" : "opacity-100"}`}
-              />
-              {secondaryImage && (hovered || secondaryReady) && (
+              />}
+              {deferImages && <noscript><Image src={primaryImage.url} alt={primaryImage.alt || product.name} fill sizes={sizes} loading="lazy" className="object-cover" /></noscript>}
+              {(!deferImages || imagesEnabled) && secondaryImage && (hovered || secondaryReady) && (
                 <Image
                   src={secondaryImage.url}
                   alt={secondaryImage.alt || product.name}
