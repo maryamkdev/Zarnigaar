@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ProductGrid } from "@/components/shop/product-grid";
-import type { Product, ProductCategory } from "@/types/catalog";
+import type { ProductCategory } from "@/types/catalog";
+import type { ProductCardData } from "@/lib/product-card-data";
 
 const TABS: { value: ProductCategory | "all"; label: string }[] = [
   { value: "all", label: "All" },
@@ -11,7 +12,7 @@ const TABS: { value: ProductCategory | "all"; label: string }[] = [
   { value: "scarves", label: "Scarves" },
 ];
 
-export function CategoryTabsGrid({ products }: { products: Product[] }) {
+export function CategoryTabsGrid({ products }: { products: (ProductCardData & { category: ProductCategory })[] }) {
   const [tab, setTab] = useState<ProductCategory | "all">("all");
   const filtered = tab === "all" ? products : products.filter((p) => p.category === tab);
 

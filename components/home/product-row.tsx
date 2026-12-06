@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/product/product-card";
 import { Reveal } from "@/components/shared/reveal";
-import type { Product } from "@/types/catalog";
+import type { ProductCardData } from "@/lib/product-card-data";
 
 export function ProductRow({ id, title, products, viewAllHref, prioritizeFirstImage = false }: {
   id: string;
   title: string;
-  products: Product[];
+  products: ProductCardData[];
   viewAllHref?: string;
   prioritizeFirstImage?: boolean;
 }) {

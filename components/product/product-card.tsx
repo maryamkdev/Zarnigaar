@@ -8,9 +8,9 @@ import { PlaceholderImage } from "@/components/shared/placeholder-image";
 import { WishlistButton } from "@/components/product/wishlist-button";
 import { ProductRating } from "@/components/product/star-rating";
 import { formatPrice } from "@/lib/format";
-import type { Product } from "@/types/catalog";
+import type { ProductCardData } from "@/lib/product-card-data";
 
-export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", prioritizeImage = false }: { product: Product; sizes?: string; prioritizeImage?: boolean }) {
+export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", prioritizeImage = false }: { product: ProductCardData; sizes?: string; prioritizeImage?: boolean }) {
   const [hovered, setHovered] = useState(false);
   const [secondaryReady, setSecondaryReady] = useState(false);
   const primaryImage = product.images[0];
