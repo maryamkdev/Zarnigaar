@@ -21,7 +21,7 @@ export default function TermsAndConditionsPage() {
       </PolicySection>
       <PolicySection id="orders" title="Orders, prices and payment">
         <p>Prices and checkout totals are in Pakistani rupees (PKR). Delivery charges and applicable discounts are shown before the order is placed. Please check your selected size, colour, quantity and delivery details before submitting.</p>
-        <p>An order number records your order; it does not mean an online payment has been completed. Cash on Delivery is currently available, and online payments are coming soon. Never send payment credentials through our contact form.</p>
+        <p>Choose Cash on Delivery to pay when your order arrives, or Advance Payment to arrange payment through our Instagram chat. For advance payment, copy the prepared order message, open Instagram, then paste and send it to us. An order number records your order; payment remains pending until our team verifies it. Never send card details or payment PINs.</p>
       </PolicySection>
       <PolicySection id="fulfilment" title="Delivery, cancellations and returns">
         <p>Our <Link href="/shipping-policy">Shipping & Delivery Policy</Link> explains coverage, charges and estimated timings. Our <Link href="/return-refund-policy">Return & Refund Policy</Link> explains return eligibility, exchanges, cancellations and approved refunds.</p>

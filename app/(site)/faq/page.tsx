@@ -9,7 +9,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   orders: "Orders",
   shipping: "Shipping",
   cod: "Cash on Delivery",
-  payments: "Online Payments",
+  payments: "Payments",
   returns: "Returns",
   exchanges: "Exchanges",
   sizing: "Size Guide",

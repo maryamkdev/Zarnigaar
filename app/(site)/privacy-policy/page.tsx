@@ -27,12 +27,13 @@ export default function PrivacyPolicyPage() {
         <p>Product reviews are public. Your review text, rating and profile display name can be shown with the product; your account email is not displayed as part of your review.</p>
       </PolicySection>
       <PolicySection id="providers" title="Who receives information">
+        <p>If you choose Advance Payment, you can copy a message containing your name, email, phone number, delivery address and order details and send it to us on Instagram. Those details are shared with Instagram/Meta when you paste and send the message. Opening the chat alone does not send your order message.</p>
         <p>Our store uses Supabase for account authentication and data storage, and Vercel for website hosting. Authorised team members can access information needed to manage the store and respond to requests. Delivery partners receive the contact and address information needed to deliver your parcel.</p>
         <p>When an online payment method is enabled, its payment provider receives the information needed to process and verify that transaction under its own privacy terms. Our order forms do not ask for card numbers, card security codes or wallet PINs. Please do not include them in contact messages.</p>
         <p>We do not sell customer personal information. Information may be disclosed where required to respond to a lawful request or to investigate fraud and protect customers.</p>
       </PolicySection>
       <PolicySection id="cookies" title="Cookies and browser storage">
-        <p>Authentication cookies help maintain your signed-in session. Your browser also stores your shopping bag and guest wishlist locally so they remain available when you return to the store.</p>
+        <p>Authentication cookies help maintain your signed-in session. A secure receipt cookie lets the browser that placed an order view its confirmation for seven days without signing in. Your browser also stores your shopping bag and guest wishlist locally so they remain available when you return to the store.</p>
         <p>You can clear cookies and website storage through your browser settings. This may sign you out and remove your saved shopping bag or guest wishlist from that browser.</p>
       </PolicySection>
       <PolicySection id="retention" title="Keeping information secure">

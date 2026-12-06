@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PageHeader } from "@/components/shop/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -31,6 +30,7 @@ import { placeOrder } from "@/actions/checkout";
 import { useCart, cartSubtotal } from "@/hooks/use-cart";
 import { calculateShipping } from "@/lib/pricing";
 import { formatPrice } from "@/lib/format";
+import { INSTAGRAM_USERNAME } from "@/lib/instagram";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -58,25 +58,36 @@ export default function CheckoutPage() {
       paymentMethod: "cod",
     },
   });
+  const paymentMethod = useWatch({ control: form.control, name: "paymentMethod" });
 
   useEffect(() => {
-    if (lines.length === 0 && !submitting) {
-      router.replace("/cart");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    // The first render uses the empty server snapshot, even with a saved bag.
+    // Check the hydrated store before redirecting customers out of checkout.
+    const redirectIfEmpty = () => {
+      if (useCart.getState().lines.length === 0) router.replace("/cart");
+    };
+    const unsubscribe = useCart.persist.onFinishHydration(redirectIfEmpty);
+    if (useCart.persist.hasHydrated()) redirectIfEmpty();
+    return unsubscribe;
+  }, [router]);
 
   async function onSubmit(values: CheckoutInput) {
+    if (submitting) return;
     setSubmitting(true);
     setFormError(null);
-    const result = await placeOrder(values, lines, couponCode);
-    if (!result.ok || !result.orderNumber) {
-      setFormError(result.message ?? "Something went wrong. Please try again.");
+    try {
+      const result = await placeOrder(values, lines, couponCode);
+      if (!result.ok || !result.orderNumber) {
+        setFormError(result.message ?? "Something went wrong. Please try again.");
+        return;
+      }
+      clear();
+      router.push(`/order-confirmation/${result.orderNumber}`);
+    } catch {
+      setFormError("Could not complete checkout. Please try again.");
+    } finally {
       setSubmitting(false);
-      return;
     }
-    clear();
-    router.push(`/order-confirmation/${result.orderNumber}`);
   }
 
   if (lines.length === 0) return null;
@@ -213,20 +224,20 @@ export default function CheckoutPage() {
                         <label className="flex cursor-pointer items-center gap-3 border border-border p-4 has-[[data-checked]]:border-ink">
                           <RadioGroupItem value="cod" id="cod" />
                           <div>
-                            <Label htmlFor="cod" className="cursor-pointer font-medium">
+                            <span className="font-medium">
                               Cash on Delivery
-                            </Label>
+                            </span>
                             <p className="text-xs text-muted-foreground">Pay when your order arrives.</p>
                           </div>
                         </label>
                         <label className="flex cursor-pointer items-center gap-3 border border-border p-4 has-[[data-checked]]:border-ink">
                           <RadioGroupItem value="online" id="online" />
                           <div>
-                            <Label htmlFor="online" className="cursor-pointer font-medium">
-                              Secure Online Payment
-                            </Label>
+                            <span className="font-medium">
+                              Advance Payment
+                            </span>
                             <p className="text-xs text-muted-foreground">
-                              Coming soon. Choose Cash on Delivery for now.
+                              Save your order, then send the ready-made order message to @{INSTAGRAM_USERNAME} on Instagram for payment instructions.
                             </p>
                           </div>
                         </label>
@@ -275,8 +286,13 @@ export default function CheckoutPage() {
                 </div>
               </div>
               <Button type="submit" size="lg" className="mt-6 w-full rounded-none" disabled={submitting}>
-                {submitting ? "Placing Order..." : "Place Order"}
+                {submitting ? "Saving Order..." : paymentMethod === "online" ? "Continue with Advance Payment" : "Place Cash on Delivery Order"}
               </Button>
+              {paymentMethod === "online" && (
+                <p className="mt-3 text-center text-xs text-muted-foreground">
+                  Next: copy your order, open Instagram, then paste and send. Your order will be saved in our system before you leave.
+                </p>
+              )}
               <p className="mt-3 text-center text-xs text-muted-foreground">
                 By placing your order you agree to our{" "}
                 <Link href="/terms-and-conditions" className="underline underline-offset-4">

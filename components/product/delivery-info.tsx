@@ -34,10 +34,10 @@ export function DeliveryInfo() {
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="payment">
-          <AccordionTrigger className="text-sm">Cash on Delivery &amp; Online Payment</AccordionTrigger>
+          <AccordionTrigger className="text-sm">Cash on Delivery &amp; Advance Payment</AccordionTrigger>
           <AccordionContent className="text-sm text-muted-foreground">
-            Pay with Cash on Delivery. Online payments are coming soon; available payment methods are shown at
-            checkout. Do not share card details or payment PINs through the contact form.
+            Pay when your order arrives with Cash on Delivery, or choose Advance Payment at checkout and send
+            your prepared order message to our Instagram chat for payment instructions. Do not share card details or payment PINs.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="returns">

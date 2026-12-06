@@ -5,7 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import { PageHeader } from "@/components/shop/page-header";
 import { Separator } from "@/components/ui/separator";
 import { getOrderByNumber } from "@/data/orders";
-import { formatPrice } from "@/lib/format";
+import { formatInstagramOrder, formatPrice } from "@/lib/format";
+import { PAYMENT_METHOD_LABELS } from "@/lib/instagram";
+import { InstagramOrderHandoff } from "@/components/shop/instagram-order-handoff";
 
 export const metadata: Metadata = { title: "Order Details" };
 
@@ -88,7 +90,7 @@ export default async function AccountOrderDetailPage({
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
               <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Payment Method</h3>
-              <p className="mt-1 text-sm">{order.payment_method === "cod" ? "Cash on Delivery" : "Online Payment"}</p>
+              <p className="mt-1 text-sm">{PAYMENT_METHOD_LABELS[order.payment_method]}</p>
             </div>
             <div>
               <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Delivery To</h3>
@@ -100,6 +102,9 @@ export default async function AccountOrderDetailPage({
             </div>
           </div>
         </div>
+        {order.payment_method === "online" && order.payment_status !== "paid" && order.status !== "cancelled" && (
+          <InstagramOrderHandoff message={formatInstagramOrder(order)} />
+        )}
       </div>
     </>
   );

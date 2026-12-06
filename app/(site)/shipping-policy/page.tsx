@@ -46,7 +46,7 @@ export default function ShippingPolicyPage() {
         <p>If delivery cannot be completed, contact us to discuss the next steps. Any further courier charge will be confirmed before a redelivery is arranged.</p>
       </PolicySection>
       <PolicySection id="payment" title="Payment and parcel checks">
-        <p>Cash on Delivery is currently available. Online payments are coming soon; the checkout will show any additional payment methods when they become available.</p>
+        <p>Choose Cash on Delivery or Advance Payment at checkout. Advance payments are arranged in our Instagram chat; we verify payment before arranging dispatch.</p>
         <p>Please check your order when it arrives and keep the packaging if an article is damaged, missing or incorrect. See our <Link href="/return-refund-policy">Return & Refund Policy</Link> for the request process.</p>
       </PolicySection>
     </PolicyPage>

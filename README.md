@@ -10,6 +10,10 @@ Premium Pakistani clothing & scarves e-commerce site — Next.js App Router, Typ
 - Supabase: Postgres, Row Level Security, Auth, Storage
 - Framer Motion for scroll reveals and micro-interactions
 
+Production builds use Next.js's supported Webpack option because the installed
+Turbopack version fails to resolve the existing Jost Google Font during builds.
+Local development continues to use Turbopack.
+
 ## 1. Install dependencies
 
 ```bash
@@ -116,7 +120,8 @@ and cannot be verified without access to the test inbox.
 
 ## Notes on a few design decisions
 
-- **Payments**: `lib/payments/` is a small provider abstraction. Cash on Delivery is fully implemented; `online-stub.ts` is a placeholder that throws until a real Pakistan-compatible gateway (JazzCash, Easypaisa, HBL PayFast, etc.) is wired into its `init()` method — nothing else in checkout needs to change when that happens. No card details are ever stored.
+- **Payments**: Checkout offers Cash on Delivery and Advance Payment via Instagram. Both save the customer, delivery details, items and server-calculated totals in admin with payment pending. Advance Payment uses the existing `online` database value, so no migration is required. After checkout, the receipt offers **Copy order & open Instagram** for `@zarnigaarofficial`; the customer pastes and sends the prepared message. No message is sent automatically and no payment is collected on the website. Admins verify payment before marking it paid or dispatching. The DM link, profile fallback and payment labels are in `lib/instagram.ts`.
+- **Guest receipts**: The checkout action issues a signed, HTTP-only cookie scoped to that order's confirmation URL for seven days. Only a valid receipt cookie or the order's signed-in owner/admin can load the receipt. Public order-number lookups remain blocked by RLS. Keep `SUPABASE_SERVICE_ROLE_KEY` configured server-side; rotating it invalidates guest receipt signatures.
 - **Guest vs. authenticated wishlist**: guests get a `localStorage`-backed wishlist (`hooks/use-wishlist.ts`); signed-in users get one persisted in Supabase (`wishlists` / `wishlist_items`, RLS-scoped to the owner). `WishlistButton` picks whichever applies per viewer.
 - **Product images**: placeholders (`components/shared/placeholder-image.tsx`) render for any product without uploaded photos, so the site never fakes photography. Upload real images per-product from `/admin/products/[id]`.
 - **Shipping/coupons**: flat-rate shipping with a free-shipping threshold lives in `lib/pricing.ts` — adjust `FLAT_SHIPPING_RATE` / `FREE_SHIPPING_THRESHOLD` there. Checkout always re-prices and re-validates stock/coupons server-side (`actions/checkout.ts`), never trusting client-submitted totals.
@@ -135,9 +140,8 @@ form; no unverified support email or business address is published.
 Before publishing, confirm the business's return and delivery commitments and
 set any fixed refund processing time and return-courier cost allocation in the
 return policy. The initial wording confirms those refund arrangements with the
-customer for each approved request. Update payment wording when online payments
-are activated, and review the privacy policy when adding new service providers
-or tracking tools.
+customer for each approved request. Review the privacy policy when adding new
+service providers or tracking tools.
 
 ## Admin content management
 

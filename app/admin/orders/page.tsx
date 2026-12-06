@@ -4,6 +4,7 @@ import { OrderStatusSelect } from "@/components/admin/order-status-select";
 import { OrderFilters } from "@/components/admin/order-filters";
 import { getAdminOrders } from "@/data/admin";
 import { formatPrice } from "@/lib/format";
+import { PAYMENT_METHOD_LABELS } from "@/lib/instagram";
 import type { OrderStatus } from "@/types/database";
 
 export default async function AdminOrdersPage({
@@ -53,7 +54,7 @@ export default async function AdminOrdersPage({
                   </TableCell>
                   <TableCell>{new Date(order.created_at).toLocaleDateString("en-PK")}</TableCell>
                   <TableCell className="capitalize">
-                    {order.payment_method} / {order.payment_status}
+                    {PAYMENT_METHOD_LABELS[order.payment_method]} / {order.payment_status}
                   </TableCell>
                   <TableCell>{formatPrice(order.total)}</TableCell>
                   <TableCell>

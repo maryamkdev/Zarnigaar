@@ -1,10 +1,10 @@
 import { codProvider } from "./cod";
-import { onlineProvider } from "./online-stub";
+import { advanceProvider } from "./advance";
 import type { PaymentProvider } from "./types";
 
 const providers: Record<string, PaymentProvider> = {
   cod: codProvider,
-  online: onlineProvider,
+  online: advanceProvider,
 };
 
 export function getPaymentProvider(id: string): PaymentProvider {

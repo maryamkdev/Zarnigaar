@@ -7,6 +7,8 @@ import { calculateDiscountAmount, calculateShipping } from "@/lib/pricing";
 import { generateOrderNumber } from "@/lib/format";
 import { getPaymentProvider } from "@/lib/payments";
 import type { CartLine } from "@/types/cart";
+import { cookies } from "next/headers";
+import { RECEIPT_MAX_AGE, signOrderReceipt } from "@/lib/order-receipt";
 
 export interface PlaceOrderResult {
   ok: boolean;
@@ -116,8 +118,7 @@ export async function placeOrder(
   const total = Math.max(subtotal - discountAmount, 0) + shipping;
 
   try {
-    // A real online gateway would return a redirect URL here for the
-    // client to follow to a hosted checkout page; COD resolves immediately.
+    // Both methods record an unpaid order; advance payment continues in Instagram.
     await getPaymentProvider(customer.paymentMethod).init({
       orderId: "",
       orderNumber: "",
@@ -148,9 +149,7 @@ export async function placeOrder(
       province: customer.province,
       postal_code: customer.postalCode,
       payment_method: customer.paymentMethod,
-      // COD and the stubbed online provider both resolve here as "confirmed"
-      // (order placed); a real gateway's redirect flow would instead mark
-      // this "paid" only after its webhook/callback confirms payment.
+      // Placing an order never means that advance payment has been received.
       payment_status: "pending",
       subtotal,
       shipping,
@@ -201,6 +200,16 @@ export async function placeOrder(
       user_id: user?.id ?? null,
     });
   }
+
+  // Let this browser view its receipt without making guest orders public.
+  const cookieStore = await cookies();
+  cookieStore.set(`order_receipt_${orderNumber}`, signOrderReceipt(orderNumber, process.env.SUPABASE_SERVICE_ROLE_KEY!), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: `/order-confirmation/${orderNumber}`,
+    maxAge: RECEIPT_MAX_AGE,
+  });
 
   return { ok: true, orderNumber };
 }

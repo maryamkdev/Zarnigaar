@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { getOrderByNumber } from "@/data/orders";
-import { formatPrice } from "@/lib/format";
+import { getOrderForConfirmation } from "@/data/orders";
+import { formatInstagramOrder, formatPrice } from "@/lib/format";
+import { PAYMENT_METHOD_LABELS } from "@/lib/instagram";
+import { InstagramOrderHandoff } from "@/components/shop/instagram-order-handoff";
 
-export const metadata: Metadata = { title: "Order Confirmed" };
+export const metadata: Metadata = { title: "Order Received", robots: { index: false, follow: false } };
 
 export default async function OrderConfirmationPage({
   params,
@@ -15,19 +17,23 @@ export default async function OrderConfirmationPage({
   params: Promise<{ orderNumber: string }>;
 }) {
   const { orderNumber } = await params;
-  const order = await getOrderByNumber(orderNumber);
+  const order = await getOrderForConfirmation(orderNumber);
   if (!order) notFound();
 
   return (
     <div className="container-page py-16">
       <div className="mx-auto max-w-2xl text-center">
         <CheckCircle2 className="mx-auto h-12 w-12 text-accent-sage" strokeWidth={1.25} />
-        <h1 className="mt-4 font-heading text-3xl">Thank you for your order!</h1>
+        <h1 className="mt-4 font-heading text-3xl">{order.payment_method === "online" && order.payment_status !== "paid" ? "Your order is saved" : "Thank you for your order!"}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Order <span className="font-medium text-foreground">{order.order_number}</span> has been placed
           successfully.
         </p>
       </div>
+
+      {order.payment_method === "online" && order.payment_status !== "paid" && order.status !== "cancelled" && (
+        <InstagramOrderHandoff message={formatInstagramOrder(order)} />
+      )}
 
       <div className="mx-auto mt-10 max-w-2xl border border-border p-6 sm:p-8">
         <h2 className="font-heading text-xl">Order Details</h2>
@@ -74,7 +80,8 @@ export default async function OrderConfirmationPage({
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <h3 className="text-xs font-medium tracking-wide uppercase text-muted-foreground">Payment Method</h3>
-            <p className="mt-1 text-sm">{order.payment_method === "cod" ? "Cash on Delivery" : "Online Payment"}</p>
+            <p className="mt-1 text-sm">{PAYMENT_METHOD_LABELS[order.payment_method]}</p>
+            <p className="mt-1 text-xs capitalize text-muted-foreground">Payment: {order.payment_status}</p>
           </div>
           <div>
             <h3 className="text-xs font-medium tracking-wide uppercase text-muted-foreground">Delivery To</h3>
