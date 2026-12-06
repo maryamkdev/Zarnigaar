@@ -5,6 +5,8 @@ import { getProductsByCategory } from "@/data/products";
 import { getActiveDeals } from "@/data/deals";
 import { getHomepageSections } from "@/data/homepage-sections";
 
+export const revalidate = 60;
+
 export default async function HomePage() {
   const { visibility } = await getHomepageSections();
   const [scarves, articles, deals] = await Promise.all([

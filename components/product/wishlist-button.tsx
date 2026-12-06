@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { Heart } from "lucide-react";
 import { cn } from "cn";
-import { createClient } from "@/lib/supabase/client";
 import { toggleWishlistItem } from "@/actions/wishlist";
 import { useGuestWishlist } from "@/hooks/use-wishlist";
 import type { WishlistLine } from "@/types/cart";
@@ -15,27 +14,34 @@ interface WishlistButtonProps {
 }
 
 export function WishlistButton({ product, className, initialActive }: WishlistButtonProps) {
-  const [userId, setUserId] = useState<string | null>(null);
-  const [authedActive, setAuthedActive] = useState(!!initialActive);
+  const [authedActive, setAuthedActive] = useState<boolean | null>(initialActive ?? null);
   const [pending, startTransition] = useTransition();
   const guestHas = useGuestWishlist((s) => s.has(product.productId));
   const guestToggle = useGuestWishlist((s) => s.toggle);
 
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null));
-  }, []);
-
-  const active = userId ? authedActive : guestHas;
+  const active = authedActive ?? guestHas;
 
   function handleClick() {
-    if (userId) {
-      setAuthedActive((prev) => !prev);
+    // Cookie presence is only a routing hint. The server action validates the
+    // session before reading or changing an account wishlist.
+    const hasSessionCookie = document.cookie.split(";").some(cookie =>
+      /^sb-[^=;]+-auth-token(?:\.\d+)?=/.test(cookie.trim()));
+    if (hasSessionCookie) {
+      setAuthedActive(!active);
       startTransition(async () => {
-        const result = await toggleWishlistItem(product.productId);
-        if (!result.ok) setAuthedActive((prev) => !prev);
+        try {
+          const result = await toggleWishlistItem(product.productId);
+          if (result.ok) setAuthedActive(result.state === "added");
+          else if (result.reason === "unauthenticated") {
+            setAuthedActive(null);
+            guestToggle(product);
+          } else setAuthedActive(active);
+        } catch {
+          setAuthedActive(active);
+        }
       });
     } else {
+      setAuthedActive(null);
       guestToggle(product);
     }
   }

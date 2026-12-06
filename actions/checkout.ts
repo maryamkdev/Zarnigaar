@@ -8,6 +8,7 @@ import { generateOrderNumber } from "@/lib/format";
 import { getPaymentProvider } from "@/lib/payments";
 import type { CartLine } from "@/types/cart";
 import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { RECEIPT_MAX_AGE, signOrderReceipt } from "@/lib/order-receipt";
 
 export interface PlaceOrderResult {
@@ -200,6 +201,8 @@ export async function placeOrder(
       user_id: user?.id ?? null,
     });
   }
+
+  revalidatePath("/", "layout");
 
   // Let this browser view its receipt without making guest orders public.
   const cookieStore = await cookies();

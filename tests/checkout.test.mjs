@@ -58,7 +58,7 @@ function mockDatabase({ itemsFail = false, stock = 10, receiptOrder = null } = {
   };
 }
 
-function checkoutWithDatabase(database, cookies) {
+function checkoutWithDatabase(database, cookies, invalidations = []) {
   return loadServerModule('../actions/checkout.ts', {
     '@/lib/supabase/server': { createClient: async () => ({ auth: { getUser: async () => ({ data: { user: null } }) } }) },
     '@/lib/supabase/admin': { createAdminClient: () => database },
@@ -67,6 +67,7 @@ function checkoutWithDatabase(database, cookies) {
     '@/lib/format': { generateOrderNumber: () => orderNumber },
     '@/lib/payments': { getPaymentProvider: id => id === 'cod' ? codProvider : advanceProvider },
     'next/headers': { cookies: async () => ({ set: (...args) => cookies.push(args) }) },
+    'next/cache': { revalidatePath: (...args) => invalidations.push(args) },
     '@/lib/order-receipt': { RECEIPT_MAX_AGE, signOrderReceipt },
   }).placeOrder;
 }
@@ -78,7 +79,8 @@ test('both checkout methods save complete customer information and authoritative
     for (const paymentMethod of ['cod', 'online']) {
       const database = mockDatabase();
       const cookies = [];
-      const placeOrder = checkoutWithDatabase(database, cookies);
+      const invalidations = [];
+      const placeOrder = checkoutWithDatabase(database, cookies, invalidations);
       const result = await placeOrder({ ...customer, paymentMethod }, cart, null);
       assert.deepEqual(result, { ok: true, orderNumber });
       const order = database.writes.find(write => write.table === 'orders').values;
@@ -96,6 +98,7 @@ test('both checkout methods save complete customer information and authoritative
       assert.equal(cookies[0][2].httpOnly, true);
       assert.equal(cookies[0][2].path, `/order-confirmation/${orderNumber}`);
       assert.ok(verifyOrderReceipt(orderNumber, cookies[0][1], secret));
+      assert.deepEqual(invalidations, [['/', 'layout']], 'stock changes invalidate the public catalog');
     }
   } finally {
     if (previousSecret === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;

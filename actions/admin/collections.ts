@@ -28,6 +28,7 @@ export async function createCollection(_prev: FormState, formData: FormData): Pr
   });
   if (error) return { error: error.message };
 
+  revalidatePath("/", "layout");
   revalidatePath("/admin/collections");
   revalidatePath("/collection");
   revalidatePath("/");
@@ -50,6 +51,7 @@ export async function updateCollection(id: string, _prev: FormState, formData: F
     .eq("id", id);
   if (error) return { error: error.message };
 
+  revalidatePath("/", "layout");
   revalidatePath("/admin/collections");
   revalidatePath("/");
   revalidatePath("/collection/[slug]", "page");
@@ -60,6 +62,7 @@ export async function deleteCollection(id: string) {
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("collections").delete().eq("id", id);
   if (error) return { ok: false, message: error.message };
+  revalidatePath("/", "layout");
   revalidatePath("/admin/collections");
   revalidatePath("/");
   revalidatePath("/collection/[slug]", "page");
@@ -76,6 +79,7 @@ export async function setCollectionProducts(collectionId: string, productIds: st
       .insert(productIds.map((productId) => ({ collection_id: collectionId, product_id: productId })));
   }
 
+  revalidatePath("/", "layout");
   revalidatePath(`/admin/collections/${collectionId}`);
   revalidatePath("/collection");
   revalidatePath("/");

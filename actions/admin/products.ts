@@ -53,6 +53,7 @@ export async function createProduct(_prev: ProductFormState, formData: FormData)
     return { error: error?.message.includes("duplicate") ? "SKU or slug already exists." : error?.message ?? "Could not create product." };
   }
 
+  revalidatePath("/", "layout");
   revalidatePath("/admin/products");
   redirect(`/admin/products/${product.id}`);
 }
@@ -71,6 +72,7 @@ export async function updateProduct(id: string, _prev: ProductFormState, formDat
   const { error } = await supabase.from("products").update(toDbPayload(parsed.data)).eq("id", id);
   if (error) return { error: error.message };
 
+  revalidatePath("/", "layout");
   revalidatePath("/admin/products");
   revalidatePath(`/admin/products/${id}`);
   revalidatePath(`/product/${parsed.data.slug}`);
@@ -81,6 +83,7 @@ export async function deleteProduct(id: string) {
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("products").delete().eq("id", id);
   if (error) return { ok: false, message: error.message };
+  revalidatePath("/", "layout");
   revalidatePath("/admin/products");
   return { ok: true };
 }
@@ -89,6 +92,7 @@ export async function addProductImage(productId: string, url: string, alt: strin
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("product_images").insert({ product_id: productId, url, alt, position });
   if (error) return { ok: false, message: error.message };
+  revalidatePath("/", "layout");
   revalidatePath(`/admin/products/${productId}`);
   return { ok: true };
 }
@@ -97,6 +101,7 @@ export async function removeProductImage(imageId: string, productId: string) {
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("product_images").delete().eq("id", imageId);
   if (error) return { ok: false, message: error.message };
+  revalidatePath("/", "layout");
   revalidatePath(`/admin/products/${productId}`);
   return { ok: true };
 }

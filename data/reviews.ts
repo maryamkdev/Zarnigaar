@@ -1,4 +1,5 @@
 import "server-only";
+import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 
 export const REVIEWS_PER_PAGE = 10;
@@ -6,7 +7,7 @@ export const REVIEWS_PER_PAGE = 10;
 export async function getProductRatingSummaries(productIds: string[]) {
   const summaries = new Map<string, { averageRating: number | null; reviewCount: number }>();
   if (productIds.length === 0) return summaries;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase.from("product_rating_summaries")
     .select("product_id, average_rating, review_count").in("product_id", productIds);
   if (error) {

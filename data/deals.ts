@@ -1,10 +1,10 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { mapDeal } from "@/lib/mappers";
 import type { Deal } from "@/types/catalog";
 
 export async function getActiveDeals(): Promise<Deal[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const nowIso = new Date().toISOString();
   const { data, error } = await supabase
     .from("deals")

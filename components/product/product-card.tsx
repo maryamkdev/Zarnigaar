@@ -10,17 +10,19 @@ import { ProductRating } from "@/components/product/star-rating";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types/catalog";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" }: { product: Product; sizes?: string }) {
   const [hovered, setHovered] = useState(false);
+  const [secondaryReady, setSecondaryReady] = useState(false);
   const primaryImage = product.images[0];
-  const secondaryImage = product.images[1] ?? product.images[0];
+  const secondaryImage = product.images[1]?.url !== primaryImage?.url ? product.images[1] : undefined;
+  const showSecondary = hovered && secondaryReady;
   const onSale = product.salePrice !== null && product.salePrice < product.price;
 
   return (
     <div
       className="group flex flex-col"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
     >
       <div className="relative aspect-[9/16] overflow-hidden bg-beige">
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
@@ -30,16 +32,17 @@ export function ProductCard({ product }: { product: Product }) {
                 src={primaryImage.url}
                 alt={primaryImage.alt || product.name}
                 fill
-                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                className={`object-cover transition-opacity duration-500 ${hovered && secondaryImage ? "opacity-0" : "opacity-100"}`}
+                sizes={sizes}
+                className={`object-cover transition-opacity duration-500 ${showSecondary ? "opacity-0" : "opacity-100"}`}
               />
-              {secondaryImage && (
+              {secondaryImage && (hovered || secondaryReady) && (
                 <Image
                   src={secondaryImage.url}
                   alt={secondaryImage.alt || product.name}
                   fill
-                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                  className={`object-cover transition-opacity duration-500 ${hovered ? "opacity-100" : "opacity-0"}`}
+                  sizes={sizes}
+                  onLoad={() => setSecondaryReady(true)}
+                  className={`object-cover transition-opacity duration-500 ${showSecondary ? "opacity-100" : "opacity-0"}`}
                 />
               )}
             </>

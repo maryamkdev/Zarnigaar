@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { mapProduct } from "@/lib/mappers";
 import { getProductRatingSummaries } from "@/data/reviews";
 import type { Product, ProductCategory } from "@/types/catalog";
@@ -17,7 +17,7 @@ async function withRatings(products: Product[]): Promise<Product[]> {
 }
 
 export async function getNewArrivals(limit = 6): Promise<Product[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select(PRODUCT_SELECT)
@@ -33,7 +33,7 @@ export async function getProductsByCategory(
   category: ProductCategory,
   limit = 24
 ): Promise<Product[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select(`*, categories!inner ( slug ), product_images ( id, url, alt, position ), collection_products ( collections ( slug ) )`)
@@ -48,7 +48,7 @@ export async function getProductsByCategory(
 }
 
 export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select(PRODUCT_SELECT)
@@ -61,7 +61,7 @@ export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select(PRODUCT_SELECT)
@@ -74,7 +74,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 }
 
 export async function getRelatedProducts(product: Product, limit = 4): Promise<Product[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select(PRODUCT_SELECT)
@@ -89,7 +89,7 @@ export async function getRelatedProducts(product: Product, limit = 4): Promise<P
 export async function searchProducts(query: string): Promise<Product[]> {
   const term = query.trim();
   if (!term) return [];
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const like = `%${term}%`;
 
   // Products matched by name are one query; products reachable through a
@@ -140,7 +140,7 @@ export async function getCollectionProducts(
   collectionSlug: string,
   limit = 24
 ): Promise<Product[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select(

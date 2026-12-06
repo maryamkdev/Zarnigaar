@@ -153,6 +153,18 @@
   html {
     scroll-behavior: smooth;
   }
+  @supports (animation-timeline: scroll()) {
+    .hero-parallax {
+      animation: hero-parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px calc(100vw * 612 / 1600);
+    }
+  }
+}
+
+@keyframes hero-parallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(9%); }
 }
 
 @utility container-page {

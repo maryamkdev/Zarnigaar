@@ -1,9 +1,9 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { HOMEPAGE_SECTION_IDS, resolveHomepageVisibility } from "@/lib/homepage-sections";
 
 export async function getHomepageSections() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase.from("homepage_sections").select("section_id, enabled");
   // Safe defaults keep unused placeholder tiles hidden before migration or during an outage.
   const rows = error ? null : data;

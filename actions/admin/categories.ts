@@ -32,6 +32,7 @@ export async function createCategory(_prev: FormState, formData: FormData): Prom
   });
   if (error) return { error: error.message };
 
+  revalidatePath("/", "layout");
   revalidatePath("/admin/categories");
   revalidatePath("/collection");
   return { error: null, success: true };
@@ -53,6 +54,7 @@ export async function updateCategory(id: string, _prev: FormState, formData: For
     .eq("id", id);
   if (error) return { error: error.message };
 
+  revalidatePath("/", "layout");
   revalidatePath("/admin/categories");
   return { error: null, success: true };
 }
@@ -61,6 +63,7 @@ export async function deleteCategory(id: string) {
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("categories").delete().eq("id", id);
   if (error) return { ok: false, message: error.message };
+  revalidatePath("/", "layout");
   revalidatePath("/admin/categories");
   return { ok: true };
 }
